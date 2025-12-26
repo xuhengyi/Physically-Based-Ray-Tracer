@@ -69,8 +69,5 @@ make
 
 - SmallPT by Kevin Beason (inspiration for path tracing core)
 
-##  References & Resources
-
-- This project is based on a course framework and has been significantly extended and redesigned.
 
 
