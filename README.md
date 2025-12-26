@@ -117,8 +117,6 @@ make
 
 ##  References & Resources
 
-- Physically Based Rendering by Matt Pharr and Greg Humphreys
-- SmallPT by Kevin Beason (inspiration for path tracing core)
-- Computer Graphics: Principles and Practice by Foley et al.
+- This project is based on a course framework and has been significantly extended and redesigned.
 
 
