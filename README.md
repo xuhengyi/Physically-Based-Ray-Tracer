@@ -1,91 +1,56 @@
 # Physically Based Ray Tracer
 
-A physically-based ray tracer implemented in C++ that supports advanced rendering techniques including path tracing, next event estimation (NEE), glossy materials, and texture mapping.
+A physically-based ray tracer implemented in **C++**, supporting advanced rendering techniques such as **path tracing**, **next event estimation (NEE)**, **glossy materials**, and **texture mapping**.
 
-##  Project Overview
+## Project Overview
+This project implements a complete physically-based renderer with a modular architecture, focusing on realistic light transport simulation and efficient Monte Carlo integration. The system is designed for extensibility, performance, and visual accuracy.
 
-This project implements a complete physically-based renderer from scratch, building upon a basic ray tracing framework. The renderer supports multiple advanced techniques for realistic image synthesis and is optimized for performance and visual quality.
+## Key Features
 
-##  Key Features
-
-### Core Rendering Techniques
-- **Path Tracing**: Monte Carlo integration for global illumination
-- **Next Event Estimation (NEE)**: Direct lighting optimization to reduce variance
-- **Russian Roulette**: Adaptive path termination for efficiency
+### Core Rendering
+- **Path Tracing**: Monte Carlo global illumination
+- **Next Event Estimation (NEE)**: Variance reduction for direct lighting
+- **Russian Roulette**: Adaptive path termination
 - **Multiple Importance Sampling**: Balanced sampling strategies
 
 ### Material System
-- **Diffuse Materials**: Lambertian reflection with cosine-weighted sampling
-- **Specular Materials**: Perfect mirror reflection
-- **Glossy Materials**: Microfacet-based reflection with custom roughness control
-- **Dielectric Materials**: Glass-like refraction with Fresnel effects
-- **Texture Mapping**: Support for diffuse and normal mapping
+- **Diffuse**: Lambertian reflection
+- **Specular**: Perfect mirror reflection
+- **Glossy**: Microfacet-based reflection with roughness control
+- **Dielectric**: Refraction with Fresnel effects
+- **Texture Mapping**: Diffuse and normal maps
 
-### Advanced Features
-- **Anti-aliasing**: 4x supersampling per pixel
-- **Area Light Sources**: Realistic lighting with soft shadows
-- **Texture Support**: BMP/TGA/PPM image formats
-- **Multithreading**: OpenMP parallel rendering
-- **Spectral Rendering**: Wavelength-based color representation (prepared for dispersion)
+### Advanced Capabilities
+- **Anti-aliasing**: 4× supersampling
+- **Area Lights**: Soft shadows and realistic illumination
+- **Multithreading**: OpenMP-based parallel rendering
+- **Spectral Rendering (Extensible)**: Wavelength-based color representation
 
-##  Technical Architecture
+## System Architecture
+- Ray tracing pipeline with recursive path evaluation  
+- Physically-based BRDF and PDF computation  
+- Modular scene, material, and lighting components  
+- Performance-oriented sampling and parallel execution  
 
-```
-├── Core Components
-│   ├── Ray Tracing Pipeline
-│   ├── Material System
-│   ├── Lighting Model
-│   └── Scene Management
-├── Advanced Features
-│   ├── Path Tracing Integration
-│   ├── Direct Lighting (NEE)
-│   ├── Glossy Reflection
-│   └── Texture Mapping
-└── Optimization
-    ├── Russian Roulette
-    ├── Importance Sampling
-    └── Parallel Processing
-```
+## Performance & Quality
+- Physically accurate lighting and material appearance  
+- Multi-threaded rendering for improved performance  
+- Efficient memory usage and clean data structures  
 
-##  Technical Implementation
-
-### Path Tracing Algorithm
-- Recursive ray tracing with depth control
-- Physically-based BRDF evaluation
-- Monte Carlo integration for indirect lighting
-
-### Next Event Estimation (NEE)
-- Direct lighting contribution calculation
-- Shadow ray testing for visibility
-- PDF-based importance sampling
-
-### Glossy Material Rendering
-- Custom microfacet distribution
-- Adaptive sampling cone based on roughness
-- Energy conservation principles
-
-##  Performance & Quality
-
-- **Rendering Quality**: Physically accurate lighting and materials
-- **Performance**: Multi-threaded rendering with OpenMP
-- **Memory Efficient**: Optimized data structures and algorithms
-- **Extensible**: Modular design for adding new features
-
-##  Build & Usage
+## Build & Usage
 
 ### Prerequisites
-- C++11 compatible compiler
-- CMake 2.8+
-- OpenMP support
+- C++11 compatible compiler  
+- CMake 2.8+  
+- OpenMP support  
 
-### Building
+### Build
 ```bash
 mkdir build
 cd build
 cmake ..
 make
 ```
-
 ### Running Examples
 ```bash
 # Basic scene with depth-of-field
@@ -100,20 +65,9 @@ make
 # Normal mapping showcase
 ./PA1 testcases/normalMap.txt output/normalMap.bmp 200 1
 ```
+##  References & Resources
 
-##  Results & Screenshots
-
-### Rendering Examples
-- **Depth of Field**: Realistic camera effects
-- **Global Illumination**: Indirect lighting and color bleeding
-- **Material Variety**: Multiple BRDF types in single scene
-- **Texture Mapping**: Detailed surface appearance
-
-### Performance Metrics
-- Average render time: ~2-5 minutes per frame (depending on complexity)
-- Quality: 200 samples per pixel with 4x anti-aliasing
-- Memory usage: Efficient scene representation
-
+- SmallPT by Kevin Beason (inspiration for path tracing core)
 
 ##  References & Resources
 
