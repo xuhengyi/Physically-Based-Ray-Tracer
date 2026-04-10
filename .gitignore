@@ -9,7 +9,6 @@
 
 # Output files
 /output/
-/result/
 /*.bmp
 /*.tga
 /*.ppm
@@ -29,6 +28,13 @@ Thumbs.db
 *.tmp
 *.log
 *.cache
+
+# Private local notes
+/.private/
+
+# Keep published render results under version control
+!/result/
+!/result/**
 
 # CMake files
 CMakeCache.txt

@@ -1,4 +1,3 @@
-//PA1未修改
 #include <cstdlib>
 #include <cstdio>
 #include <cstring>

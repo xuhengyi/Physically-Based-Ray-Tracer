@@ -1,0 +1,12 @@
+This repository is intended to be distributed under GPL-2.0-or-later.
+
+The full text of GPL version 2 is provided in the LICENSE file. The
+"or later" option is used to remain compatible with third-party code
+included in this repository.
+
+Third-party notice:
+
+- `src/image.cpp` contains BMP read/write code derived from `bmp.c`,
+  distributed with Xplanet and marked in-source as licensed under
+  the GNU General Public License, version 2 or (at your option) any
+  later version.

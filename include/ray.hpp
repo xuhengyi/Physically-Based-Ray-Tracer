@@ -1,4 +1,3 @@
-//PA1基础上简单修改，添加波长属性以实现色散，虽然最后放弃实现
 #ifndef RAY_H
 #define RAY_H
 
@@ -11,16 +10,18 @@ class Ray {
 public:
 
     Ray() = delete;
-    Ray(const Vector3f &orig, const Vector3f &dir,const float& wave) {
+    Ray(const Vector3f &orig, const Vector3f &dir, const float &wave, float rayTime = 0.0f) {
         origin = orig;
         direction = dir;
         wavelength = wave;
+        time = rayTime;
     }
 
     Ray(const Ray &r) {
         origin = r.origin;
         direction = r.direction;
         wavelength = r.wavelength;
+        time = r.time;
     }
 
     const Vector3f &getOrigin() const {
@@ -37,6 +38,9 @@ public:
     const float &getWaveLength() const {
         return wavelength;
     }
+    float getTime() const {
+        return time;
+    }
 
 
 private:
@@ -44,6 +48,7 @@ private:
     Vector3f origin;
     Vector3f direction;
     float wavelength;
+    float time;
 };
 
 inline std::ostream &operator<<(std::ostream &os, const Ray &r) {

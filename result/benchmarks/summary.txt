@@ -1,0 +1,6 @@
+Scene: testcases/bvh_benchmark.txt
+Samples: 1
+NEE: 1
+BVH on render time:  1.549s
+BVH off render time: 150.708s
+Speedup: 97.29x

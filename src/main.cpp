@@ -1,16 +1,12 @@
 /**
  * Physically Based Ray Tracer
  *
- * A complete implementation of a physically-based renderer supporting:
+ * Offline renderer supporting:
  * - Monte Carlo path tracing
  * - Next Event Estimation (NEE) for direct lighting
  * - Multiple BRDF models (diffuse, specular, glossy, dielectric)
  * - Texture mapping and normal mapping
  * - Anti-aliasing and multi-threading
- *
- * Author: Xu Hengyi (许恒逸)
- * Student ID: 2022010524
- * Course: Computer Graphics
  */
 
 #include <cassert>
@@ -21,12 +17,14 @@
 #include <iostream>
 #include <string>
 #include <ctime>
+#include <chrono>
 #include <vector>
 
 #include "camera.hpp"
 #include "group.hpp"
 #include "image.hpp"
 #include "light.hpp"
+#include "mesh.hpp"
 #include "scene_parser.hpp"
 #include "material.hpp"
 
@@ -103,16 +101,19 @@ Vector3f NEE(Vector3f nl, Vector3f hitPos, Vector3f f, Group *group, unsigned sh
             float cosTheta2 = Vector3f::dot(lightDir, lightNorm);                                 // 光源夹角
             Ray shadowRay(hitPos, -lightDir, ray.getWaveLength());
             Hit shadowHit;
-            bool isShadowed = group->intersect(shadowRay, shadowHit, 0.001); // 检查阴影
-            if ( shadowHit.getMaterial()->getLight() == lightRadiance)
+            bool isVisible = group->intersect(shadowRay, shadowHit, 0.001) && shadowHit.getMaterial() == lightMaterial; // 首个命中应当是当前光源
+            if (!isVisible || cosTheta >= 0.0f || cosTheta2 >= 0.0f)
             {
-                Ldir = (f / M_PI * lightRadiance * cosTheta * cosTheta2) / distance / pdf;
+                continue;
+            }
+            if (distance > 0.0f)
+            {
+                Ldir += (f / M_PI * lightRadiance * cosTheta * cosTheta2) / distance / pdf;
             }
         }
     }
     return Ldir;
 }
-//原创
 Vector3f randRay(Vector3f nl, unsigned short *Xi, bool cosweit)
 {
     Vector3f w = nl; // 反射面法向量
@@ -249,7 +250,7 @@ int main(int argc, char *argv[])
 {
     if (argc != 5)
     {
-        cout << "Usage: ./bin/PA1 <input scene file> <output bmp file>" << endl;
+        cout << "Usage: ./PA1 <input scene file> <output bmp file> <samples> <use_nee: 0|1>" << endl;
         return 1;
     }
 
@@ -258,15 +259,21 @@ int main(int argc, char *argv[])
     int samples = atoi(argv[3]); // 每个像素的采样数
     useNEE = string(argv[4]) == "1";
 
+    if (Mesh::statsEnabled())
+    {
+        Mesh::resetStats();
+    }
+
     SceneParser sceneParser(inputFile.c_str());
     Camera *camera = sceneParser.getCamera();
     Group *group = sceneParser.getGroup();
     Image outImg(camera->getWidth(), camera->getHeight());
+    auto renderStart = std::chrono::steady_clock::now();
 
     std::vector<float> wavelengths = {450, 550, 650}; // 蓝、绿、红三种波长
 
-// 遍历图像中的每个像素，参考smallpt
-#pragma omp parallel for schedule(dynamic, 1) private(Xi)
+// 遍历图像中的每个像素
+#pragma omp parallel for schedule(dynamic, 1)
     for (int y = 0; y < camera->getHeight(); ++y)
     {
         unsigned short Xi[3] = {0, 0, (unsigned short)(y * y * y)};
@@ -286,7 +293,7 @@ int main(int argc, char *argv[])
 
                         int randomNumber = erand48(Xi) * 3;
                         float wavelength = wavelengths[randomNumber]; // 为每条光线分配一个波长，为色散准备，最后没用到
-                        Ray ray = camera->generateRay(Vector2f((sx + dx + 0.5) / 2 + x, (sy + dy + 0.5) / 2 + y), wavelength);
+                        Ray ray = camera->generateRay(Vector2f((sx + dx + 0.5) / 2 + x, (sy + dy + 0.5) / 2 + y), wavelength, Xi);
 
                         color += pathTrace(ray, group, 0, Xi) / (samples * 4); // 累加颜色并平均
                     }
@@ -300,6 +307,14 @@ int main(int argc, char *argv[])
 
     cout << "Rendering complete. Saving image to " << outputFile << endl;
     outImg.SaveBMP(outputFile.c_str());
+    auto renderEnd = std::chrono::steady_clock::now();
+    double renderSeconds = std::chrono::duration_cast<std::chrono::milliseconds>(renderEnd - renderStart).count() / 1000.0;
+    cout << "Render time: " << renderSeconds << " s" << endl;
+    cout << "Mesh acceleration: " << (std::getenv("PA1_DISABLE_BVH") == nullptr ? "BVH" : "brute_force") << endl;
+    if (Mesh::statsEnabled())
+    {
+        Mesh::printStats(cout);
+    }
 
     return 0;
 }

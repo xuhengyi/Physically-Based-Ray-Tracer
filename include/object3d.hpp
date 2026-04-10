@@ -1,4 +1,3 @@
-//PA1基础上简单修改适应代码逻辑
 #ifndef OBJECT3D_H
 #define OBJECT3D_H
 
@@ -19,7 +18,6 @@ public:
 
     // Intersect Ray with this object. If hit, store information in hit structure.
     virtual bool intersect(const Ray &r, Hit &h, float tmin) = 0;
-    //1
     Material *getMaterial() const { return material; }
     virtual Vector3f getCenter()=0;
     virtual float getRadius()=0;

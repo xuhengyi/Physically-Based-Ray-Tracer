@@ -1,4 +1,3 @@
-//原创，根据代码逻辑需要在PA1基础上修改
 #include "scene_parser.hpp"
 
 #include <cmath>

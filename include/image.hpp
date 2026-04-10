@@ -1,4 +1,3 @@
-//PA1未修改
 #ifndef IMAGE_H
 #define IMAGE_H
 

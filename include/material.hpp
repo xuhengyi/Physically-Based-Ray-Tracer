@@ -1,4 +1,3 @@
-//PA1基础上原创
 #ifndef MATERIAL_H
 #define MATERIAL_H
 

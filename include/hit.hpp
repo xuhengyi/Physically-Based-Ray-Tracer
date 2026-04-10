@@ -1,4 +1,3 @@
-//PA1简单修改适应代码逻辑
 #ifndef HIT_H
 #define HIT_H
 

@@ -1,10 +1,7 @@
-
-//PA1未修改
 #ifndef TRIANGLE_H
 #define TRIANGLE_H
 
 #include "object3d.hpp"
-#include "mesh.hpp"
 #include <vecmath.h>
 #include <cmath>
 #include <iostream>
@@ -27,7 +24,6 @@ public:
         Vector3f e2 = c - a;
         normal = Vector3f::cross(e1, e2).normalized();
     }
-    //PA1实现时参考课堂内容
     bool intersect(const Ray &r, Hit &h, float tmin) override
     {
         Vector3f e1 = b - a;

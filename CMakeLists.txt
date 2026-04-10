@@ -1,19 +1,19 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 2.8)
-PROJECT(PA1 CXX)
+cmake_minimum_required(VERSION 3.10)
+project(PA1 LANGUAGES CXX)
 
-IF(NOT CMAKE_BUILD_TYPE)
-    SET(CMAKE_BUILD_TYPE Release)
-ENDIF()
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
 
-ADD_SUBDIRECTORY(deps/vecmath)
+add_subdirectory(deps/vecmath)
 
-SET(PA1_SOURCES
+set(PA1_SOURCES
         src/image.cpp
         src/main.cpp
         src/mesh.cpp
         src/scene_parser.cpp)
 
-SET(PA1_INCLUDES
+set(PA1_INCLUDES
         include/camera.hpp
         include/group.hpp
         include/hit.hpp
@@ -30,8 +30,16 @@ SET(PA1_INCLUDES
         include/triangle.hpp
         )
 
-SET(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-ADD_EXECUTABLE(${PROJECT_NAME} ${PA1_SOURCES} ${PA1_INCLUDES})
-TARGET_LINK_LIBRARIES(${PROJECT_NAME} vecmath)
-TARGET_INCLUDE_DIRECTORIES(${PROJECT_NAME} PRIVATE include)
+add_executable(${PROJECT_NAME} ${PA1_SOURCES} ${PA1_INCLUDES})
+target_include_directories(${PROJECT_NAME} PRIVATE include)
+
+find_package(OpenMP)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(${PROJECT_NAME} PRIVATE vecmath OpenMP::OpenMP_CXX)
+else()
+    target_link_libraries(${PROJECT_NAME} PRIVATE vecmath)
+endif()

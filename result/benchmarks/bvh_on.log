@@ -1,0 +1,4 @@
+Rendering complete. Saving image to output/benchmarks/bvh_on.bmp
+Render time: 1.549 s
+Mesh acceleration: BVH
+[BVH Stats] meshes=1, triangles=1000, mesh_queries=7145011, bbox_tests=18490185, triangle_tests=7850160, build_ms=0.719

@@ -1,5 +1,3 @@
-//纹理贴图部分逻辑参考https://github.com/fan-wenxiang/Homework_Graphics/tree/master
-//凹凸贴图及法线贴图原创
 #ifndef PLANE_H
 #define PLANE_H
 
@@ -25,6 +23,7 @@ public:
                 std::cerr << "Error loading texture or bump map: " << file << std::endl;
                 texture = false;
                 bumpMap = false;
+                normalMap = false;
             }
             else
             {
@@ -102,25 +101,25 @@ public:
                 }
                 if (bumpMap)
                 {
-                    // 获取凹凸贴图的灰度值
-                    float gray = (image->GetPixel(ix, iy)[0] / 255.0f - 0.5f) * 8.0f;
                     float du = 1.0f / (image->Width() - 1);
                     float dv = 1.0f / (image->Height() - 1);
-                    // 计算梯度
-                    float gradX = ((image->GetPixel((ix + 1) % image->Width(), iy)[0] / 255.0f - 0.5f) * 2.0f - (image->GetPixel((ix - 1 + image->Width()) % image->Width(), iy)[0] / 255.0f - 0.5f) * 2.0f) * 0.5f / du;
-                    float gradY = ((image->GetPixel(ix, (iy + 1) % image->Height())[0] / 255.0f - 0.5f) * 2.0f - (image->GetPixel(ix, (iy - 1 + image->Height()) % image->Height())[0] / 255.0f - 0.5f) * 2.0f) * 0.5f / dv;
+                    int left = (ix - 1 + image->Width()) % image->Width();
+                    int right = (ix + 1) % image->Width();
+                    int down = (iy - 1 + image->Height()) % image->Height();
+                    int up = (iy + 1) % image->Height();
 
-                    // 计算扰动法线
-                    Vector2f grad(gradX, gradY);
-                    if (fabs(gray) > 1e-4)
-                    {
-                        Vector3f tangent = x;
-                        Vector3f bitangent = y;
-                        Vector3f pu = tangent * grad[0];
-                        Vector3f pv = bitangent * grad[1];
-                        Vector3f perturbation = normal + pu + pv;
-                        bumpedNormal = perturbation.normalized();
-                    }
+                    float hLeft = (image->GetPixel(left, iy)[0] - 0.5f) * 2.0f;
+                    float hRight = (image->GetPixel(right, iy)[0] - 0.5f) * 2.0f;
+                    float hDown = (image->GetPixel(ix, down)[0] - 0.5f) * 2.0f;
+                    float hUp = (image->GetPixel(ix, up)[0] - 0.5f) * 2.0f;
+
+                    float gradX = (hRight - hLeft) / (2.0f * du);
+                    float gradY = (hUp - hDown) / (2.0f * dv);
+
+                    Vector3f tangent = x;
+                    Vector3f bitangent = y;
+                    Vector3f perturbation = normal + tangent * gradX + bitangent * gradY;
+                    bumpedNormal = perturbation.normalized();
                 }
             }
         }

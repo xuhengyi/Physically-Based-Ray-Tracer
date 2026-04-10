@@ -1,4 +1,3 @@
-//PA1基础上简单需改适应代码逻辑
 #ifndef SCENE_PARSER_H
 #define SCENE_PARSER_H
 

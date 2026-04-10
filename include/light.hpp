@@ -1,4 +1,3 @@
-//原创，圆盘面光源
 #ifndef LIGHT_H
 #define LIGHT_H
 

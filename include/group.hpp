@@ -1,4 +1,3 @@
-//PA1简单修改适应代码逻辑
 #ifndef GROUP_H
 #define GROUP_H
 
